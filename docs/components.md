@@ -39,12 +39,12 @@ QuarkusDroneShop におけるドメイン間のイベント処理・データア
 
 | データプロダクト | 内容 |
 |---|---|
-| [OrderEvents](https://github.com/nmushino/datamesh-dataproducts/tree/main/order-events) | 全ドメイン(Counter / QDCA10 / QDCA10pro / Homeoffice / Web)の注文関連イベントを正規化・統合した、データプロダクト基盤のハブ |
-| [Real-time Sales Trends](https://github.com/nmushino/datamesh-dataproducts/tree/main/real-time-sales-trends) | OrderEvents を土台に、商品別の売上をリアルタイムウィンドウ集計 |
-| [Drone Component Stock](https://github.com/nmushino/datamesh-dataproducts/tree/main/drone-component-stock) | inventory の在庫増減イベントから、部品(SKU)別の現在庫・在庫履歴を再構成 |
-| [Inventory Analytics](https://github.com/nmushino/datamesh-dataproducts/tree/main/inventory-analytics) | Drone Component Stock と OrderEvents を突き合わせ、部品の消費速度・欠品リスクを分析(ドメイン内部の Postgres には一切アクセスしない) |
-| [Assembly Lead Time QDCA10 / QDCA10pro](https://github.com/nmushino/datamesh-dataproducts/tree/main/assembly-lead-time-qdca10) | OrderEvents の明細ステータス変更イベントから、`PLACED → IN_PROGRESS → FULFILLED` の組立リードタイムを算出 |
-| [Customer 360](https://github.com/nmushino/datamesh-dataproducts/tree/main/customer-360) | 複数ドメインのイベント・CDC を顧客IDで統合した単一プロファイルビュー。PII を含むため Trino 側でマスキング必須 |
+| [OrderEvents](https://github.com/nmushino/datamesh-dataproducts/tree/main/dataproduct-order-events) | 全ドメイン(Counter / QDCA10 / QDCA10pro / Homeoffice / Web)の注文関連イベントを正規化・統合した、データプロダクト基盤のハブ |
+| [Real-time Sales Trends](https://github.com/nmushino/datamesh-dataproducts/tree/main/dataproduct-real-time-sales-trends) | OrderEvents を土台に、商品別の売上をリアルタイムウィンドウ集計 |
+| [Dataproduct Inventory Event](https://github.com/nmushino/datamesh-dataproducts/tree/main/dataproduct-inventory-event) | inventory の在庫増減イベントから、部品(SKU)別の現在庫・在庫履歴を再構成 (旧名 Drone Component Stock) |
+| [Inventory Analytics](https://github.com/nmushino/datamesh-dataproducts/tree/main/dataproduct-inventory-analytics) | Dataproduct Inventory Event と OrderEvents を突き合わせ、部品の消費速度・欠品リスクを分析(ドメイン内部の Postgres には一切アクセスしない) |
+| [Assembly Lead Time QDCA10 / QDCA10pro](https://github.com/nmushino/datamesh-dataproducts/tree/main/dataproduct-assembly-lead-time-qdca10) | OrderEvents の明細ステータス変更イベントから、`PLACED → IN_PROGRESS → FULFILLED` の組立リードタイムを算出 |
+| [Customer 360](https://github.com/nmushino/datamesh-dataproducts/tree/main/dataproduct-customer-360) | 複数ドメインのイベント・CDC を顧客IDで統合した単一プロファイルビュー。PII を含むため Trino 側でマスキング必須 |
 
 各データプロダクトは `schema/`(Apicurio 登録用 Avro スキーマ)・`flink/`(Flink SQL Job)・`iceberg/`(Iceberg テーブル DDL)・`trino/`(Trino 公開ビュー定義)の4系統を持つ。
 
