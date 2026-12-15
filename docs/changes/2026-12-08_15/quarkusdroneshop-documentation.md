@@ -20,4 +20,4 @@ quarkusdroneshop のドキュメント。
 
 ## 関連
 
-- 全体のまとめ: `datamesh-ai-agent-platform/docs/operations/weekly-changes-2026-12-08_15.md`
+- 全体のまとめ: [README.md](README.md)
