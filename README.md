@@ -83,6 +83,7 @@ quarkusdroneshop-counter     qdca10pro               homeoffice-ui
 
 | リポジトリ | サイト | 役割 |
 |---|---|---|
+| [quarkusdroneshop-web](https://github.com/quarkusdroneshop/quarkusdroneshop-web) | A | Web フロントエンド。注文受付 REST API と、注文ステータスを SSE でリアルタイムに通知するダッシュボードを提供し、`orders-in` へ注文を発行して counter に渡す(Quarkus) |
 | [quarkusdroneshop-counter](https://github.com/quarkusdroneshop/quarkusdroneshop-counter) | A | 注文調整サービス。Web から注文を受けて PostgreSQL に記録し、QDCA10/QDCA10pro へルーティング、製造完了を Web に通知する |
 | [quarkusdroneshop-qdca10](https://github.com/quarkusdroneshop/quarkusdroneshop-qdca10) | B | ドリンク製造マイクロサービス(QDCA10モデル)。注文チケットを受けて製造ロジックを実行し、完了/欠品を通知する |
 | [quarkusdroneshop-qdca10pro](https://github.com/quarkusdroneshop/quarkusdroneshop-qdca10pro) | B | ドリンク製造マイクロサービス(QDCA10Proモデル、エスプレッソ系担当)。QDCA10 と同様の役割 |
