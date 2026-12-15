@@ -12,7 +12,7 @@ OpenShift 環境構築を自動化するリポジトリ。Ansible Playbook と�
 
 ### 役割
 
-- **3サイト構成の基盤**: Aサイト(quarkusdroneshop-web, quarkusdroneshop-counter)/ Bサイト(qdca10, qdca10pro, inventory)/ Cサイト(homeoffice-backend, homeoffice-ui)それぞれに対して `./script/ocpdeploy.sh setup` で環境を構築する
+- **3サイト構成の基盤**: Aサイト(quarkusdroneshop-web, quarkusdroneshop-counter)/ Bサイト(qdca10, qdca10pro, inventory)/ Cサイト(homeoffice-backend, homeoffice-ui, homecustomer-ui)それぞれに対して `./script/ocpdeploy.sh setup` で環境を構築する
 - **サイト間連携**: Skupper(VAN)によるサイト間ネットワーク接続、Kafka MirrorMaker2 によるトピックミラーリング
 - **データプロダクト基盤**: Flink Kubernetes Operator + Trino(Helm)のセットアップ、Apicurio へのスキーマ登録、Flink ジョブの投入(`ocpdeploy.sh dataproducts *`)
 - **MCP Gateway**: Red Hat Connectivity Link(rhcl-operator)のインストールと、Gateway/HTTPRoute/AuthPolicy/RateLimitPolicy のデプロイ(`script/connectivitylink.sh`)

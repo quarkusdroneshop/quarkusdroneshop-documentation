@@ -6,7 +6,7 @@ QuarkusDroneShop プロジェクト全体のドキュメントリポジトリで
 
 ## なぜ Data Mesh 化を目指すのか
 
-QuarkusDroneShop はもともと、ドローン販売を題材にしたマイクロサービスのデモアプリケーションである。複数サイト(A/B/C)にまたがる複数のドメインサービス(quarkusdroneshop-web, quarkusdroneshop-counter, qdca10, qdca10pro, inventory, homeoffice-backend, homeoffice-ui 等)が存在し、それぞれが独立してデータを保有している。
+QuarkusDroneShop はもともと、ドローン販売を題材にしたマイクロサービスのデモアプリケーションである。複数サイト(A/B/C)にまたがる複数のドメインサービス(quarkusdroneshop-web, quarkusdroneshop-counter, qdca10, qdca10pro, inventory, homeoffice-backend, homeoffice-ui, homecustomer-ui 等)が存在し、それぞれが独立してデータを保有している。
 
 ### Before: ドメイン間の直接連携が抱える課題
 
@@ -46,7 +46,7 @@ QuarkusDroneShop の Data Mesh 化は、以下の原則に基づいて進めて�
 [Aサイト]                    [Bサイト]                [Cサイト]
 quarkusdroneshop-web         qdca10                  homeoffice
 quarkusdroneshop-counter     qdca10pro               homeoffice-ui
-                             inventory
+                             inventory               homecustomer-ui
 
          ↕ Skupper (VAN)  ↕ KafkaMirrorMaker2 ↕
 
@@ -89,8 +89,9 @@ quarkusdroneshop-counter     qdca10pro               homeoffice-ui
 | [quarkusdroneshop-inventory](https://github.com/quarkusdroneshop/quarkusdroneshop-inventory) | B | 在庫管理サービス。製造サービスからの欠品(86'd)イベントを受け、補充コマンドを処理する |
 | [quarkusdroneshop-homeoffice](https://github.com/quarkusdroneshop/quarkusdroneshop-homeoffice) | C | 複数店舗の売上・注文データを集計する GraphQL API バックエンド(homeoffice-ui 向け) |
 | [quarkusdroneshop-homeoffice-ui](https://github.com/quarkusdroneshop/quarkusdroneshop-homeoffice-ui) | C | ホームオフィス向けダッシュボード UI。売上チャート・ライブ注文ボード・在庫アラートを表示する(React + TypeScript) |
+| [quarkusdroneshop-homecustomer-ui](https://github.com/quarkusdroneshop/quarkusdroneshop-homecustomer-ui) | C | 顧客向けフロントエンド。homeoffice-ui と同じ構成の React アプリで、GraphQL 経由で homeoffice に接続し、Customer 360 を表示する(React + TypeScript) |
 
-いずれも Quarkus(homeoffice-ui のみ React)で実装されており、ドメイン間はこれまで Kafka トピックの直接購読で連携していた。この直接連携を [datamesh-dataproducts](https://github.com/nmushino/datamesh-dataproducts) 経由に置き換えていくこと、及び最新のコンポーネント、ライブラリを整理し、最終的には、Enterprise Nervous System を目指す。
+いずれも Quarkus(homeoffice-ui と homecustomer-ui のみ React)で実装されており、ドメイン間はこれまで Kafka トピックの直接購読で連携していた。この直接連携を [datamesh-dataproducts](https://github.com/nmushino/datamesh-dataproducts) 経由に置き換えていくこと、及び最新のコンポーネント、ライブラリを整理し、最終的には、Enterprise Nervous System を目指す。
 
 詳細は [docs/components.md](docs/components.md) を参照。
 
