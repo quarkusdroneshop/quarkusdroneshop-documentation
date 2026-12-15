@@ -2,6 +2,8 @@
 
 QuarkusDroneShop の Data Mesh 化を構成する主要コンポーネントの詳細である。全体像は [README.md](../README.md) を参照。
 
+直近の変更の記録: [2026-12-08〜12-15 の A/B/C/DH クラスターとアプリの変更](changes/2026-12-08_15/README.md)(リポジトリごとの記録つき)。
+
 ## quarkusdroneshop-ansible
 
 https://github.com/quarkusdroneshop/quarkusdroneshop-ansible
