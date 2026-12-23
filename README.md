@@ -76,6 +76,9 @@ quarkusdroneshop-counter     qdca10pro               homeoffice-ui
 | [quarkusdroneshop-ansible](https://github.com/quarkusdroneshop/quarkusdroneshop-ansible) | OpenShift 環境構築の自動化(Ansible + シェルスクリプト)。3サイト構成、Skupper、Kafka、MCP Gateway(Connectivity Link)、データプロダクト基盤(Flink/Trino)のセットアップを一括管理する |
 | [datamesh-dataproducts](https://github.com/nmushino/datamesh-dataproducts) | ドメイン間のデータ連携を仲介するデータプロダクト定義。各データプロダクトごとに Avro スキーマ・Flink SQL ジョブ・Iceberg テーブル DDL・Trino 公開ビューを持つ |
 | [datamesh-ai-agent-platform](https://github.com/nmushino/datamesh-ai-agent-platform) | OpenShift AI 上で動作する AI エージェントプラットフォーム。OpenMetadata を中核に、スキーマ登録・メタデータ検索・ビジネスデータ登録・プラットフォーム運用を専門エージェントが自動化する |
+| [datamesh-console](https://github.com/nmushino/datamesh-console) | データメッシュの入口となる Web アプリ (Datamesh Console / OpsManager)。データプロダクトのカタログ・接続台帳・影響分析・用語集との突き合わせと、AI の提案を人が承認する画面 (変更検知)、Kafka Topic のデータプロダクト化の受付、自律改善 KPI を持つ |
+| [developerhub-skeleton](https://github.com/quarkusdroneshop/developerhub-skeleton) | Red Hat Developer Hub のテンプレート (スケルトン)。新しいサービス・データプロダクトの依頼を Console へ出す |
+| [tekton-pipelines](https://github.com/quarkusdroneshop/tekton-pipelines) | CI/CD の共通部品 (Tekton)・ArgoCD の定義・API 変更の検知 (`api-change-detection`) |
 
 ### ドメインサービス(Aサイト/Bサイト/Cサイト)
 
@@ -84,13 +87,14 @@ quarkusdroneshop-counter     qdca10pro               homeoffice-ui
 | リポジトリ | サイト | 役割 |
 |---|---|---|
 | [quarkusdroneshop-web](https://github.com/quarkusdroneshop/quarkusdroneshop-web) | A | Web フロントエンド。注文受付 REST API と、注文ステータスを SSE でリアルタイムに通知するダッシュボードを提供し、`orders-in` へ注文を発行して counter に渡す(Quarkus) |
-| [quarkusdroneshop-counter](https://github.com/quarkusdroneshop/quarkusdroneshop-counter) | A | 注文調整サービス。Web から注文を受けて PostgreSQL に記録し、QDCA10/QDCA10pro へルーティング、製造完了を Web に通知する |
+| [quarkusdroneshop-counter](https://github.com/quarkusdroneshop/quarkusdroneshop-counter) | A | 注文調整サービス。Web から注文を受けて PostgreSQL に記録し、製造完了 (OrderEvents 経由) を Web に通知する。QDCA10/QDCA10pro への注文の通知は、OrderEvents (データプロダクト) 経由 |
 | [quarkusdroneshop-qdca10](https://github.com/quarkusdroneshop/quarkusdroneshop-qdca10) | B | ドリンク製造マイクロサービス(QDCA10モデル)。注文チケットを受けて製造ロジックを実行し、完了/欠品を通知する |
 | [quarkusdroneshop-qdca10pro](https://github.com/quarkusdroneshop/quarkusdroneshop-qdca10pro) | B | ドリンク製造マイクロサービス(QDCA10Proモデル、エスプレッソ系担当)。QDCA10 と同様の役割 |
 | [quarkusdroneshop-inventory](https://github.com/quarkusdroneshop/quarkusdroneshop-inventory) | B | 在庫管理サービス。製造サービスからの欠品(86'd)イベントを受け、補充コマンドを処理する |
 | [quarkusdroneshop-homeoffice](https://github.com/quarkusdroneshop/quarkusdroneshop-homeoffice) | C | 複数店舗の売上・注文データを集計する GraphQL API バックエンド(homeoffice-ui 向け) |
 | [quarkusdroneshop-homeoffice-ui](https://github.com/quarkusdroneshop/quarkusdroneshop-homeoffice-ui) | C | ホームオフィス向けダッシュボード UI。売上チャート・ライブ注文ボード・在庫アラートを表示する(React + TypeScript) |
 | [quarkusdroneshop-homecustomer-ui](https://github.com/quarkusdroneshop/quarkusdroneshop-homecustomer-ui) | C | 顧客向けフロントエンド。homeoffice-ui と同じ構成の React アプリで、GraphQL 経由で homeoffice に接続し、Customer 360 を表示する(React + TypeScript) |
+| [quarkusdroneshop-reward](https://github.com/quarkusdroneshop/quarkusdroneshop-reward) | B | ロイヤルティのリワード (ポイント) を扱う新規マイクロサービス。仕様 (`specs/`) から AI エージェントが実装する評価の対象で、`rewards` トピックを出す |
 
 いずれも Quarkus(homeoffice-ui と homecustomer-ui のみ React)で実装されており、ドメイン間はこれまで Kafka トピックの直接購読で連携していた。この直接連携を [datamesh-dataproducts](https://github.com/nmushino/datamesh-dataproducts) 経由に置き換えていくこと、及び最新のコンポーネント、ライブラリを整理し、最終的には、Enterprise Nervous System を目指す。
 
