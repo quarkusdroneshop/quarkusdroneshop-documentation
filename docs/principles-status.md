@@ -21,9 +21,17 @@
 | inventory (B) | A の生トピック `shop-asite.inventory-in` | |
 | web (A) | B の生トピック `shop-bsite.rewards` | reward は未配備 |
 | homeoffice (C) | A の生トピック `shop-asite.loyalty-updates` | |
-| homeoffice (C) | `dataproduct-order-events` への書き込み (再試行の処理) | 持ち主でないアプリがデータプロダクトに書く |
+| homeoffice (C) | `dataproduct-order-events` への書き込み (再試行の処理) | 修正済み、反映待ち (下の「直した違反」) |
 
 他ドメインの DB を直接参照する設定は、見つかりませんでした。
+
+### 直した違反
+
+| 違反 | 直し方 | 状況 |
+|---|---|---|
+| homeoffice が `dataproduct-order-events` に書いていた | 再試行の機能 (Support 画面の Retry ボタンと、書き込みの処理) をなくした。製造への送り直しは counter が自動で行う | コードは 2026-12-26 に main へ反映。C への配備は実施中 |
+
+書き込んでいたイベントは `ORDER_PLACED` で、qdca10 / qdca10pro はこのトピックを読まないため、再試行は製造に届いていなかったと考えられます (コードからの判断で、実機では確かめていません)。
 
 工場の流れの `request-` / `response-` トピックは、ドメインをまたぐ指示と返事です。これを「生トピックの購読」に含めるかは、原則では決めていません。
 
@@ -57,5 +65,5 @@
 ## 直す順番の案
 
 1. 原則4: Gateway の構築を `up` に入れる。または、原則の文を実態 (agent 内で認可) に合わせる。
-2. 原則1: homeoffice から inventory への直接呼び出しと、データプロダクトへの再試行の書き込みをやめる。
+2. 原則1: homeoffice から inventory への直接呼び出しをやめる。(データプロダクトへの再試行の書き込みは、修正済み)
 3. 原則2: OpenMetadata に契約を取り込む。
