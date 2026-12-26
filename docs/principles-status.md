@@ -45,7 +45,9 @@
 | 接続の宣言 | datamesh-console の `products.json` |
 | 用語、カタログ | OpenMetadata |
 
-工場の契約は、OpenMetadata に取り込めていません。
+用語とデータ契約の正は git (`datamesh-dataproducts` の `metadata/`) です。2026-12-26 に書き出しました (用語 119、契約 18)。
+工場の 7 つの契約は SLA だけで、利用条件とアクセス方針がありません。`parts-catalog` の契約は中身がありません。
+どの契約にも、スキーマと品質の条件はありません。
 
 メタデータごとの正の場所と、その案は [一覧](metadata-sources.md) にあります。
 
@@ -68,4 +70,4 @@
 ## 直す順番の案
 
 1. 原則4: 正しいトークンで呼び出しを確かめる。Gateway の構築を `up` に入れる。Gateway の構築を `up` に入れる。
-2. 原則2: OpenMetadata に契約を取り込む。
+2. 原則2: 工場の契約の利用条件とアクセス方針を足す。git と OpenMetadata の差分の確認と反映を、実際の環境で確かめる。

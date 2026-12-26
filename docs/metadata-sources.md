@@ -31,7 +31,7 @@
 
 ## 進め方
 
-1. OpenMetadata の契約と用語を、git に書き出す (読み取りだけ。実行には本人のトークンが要る)。
-2. 工場の 8 つの契約を取り込む。
+1. (済) OpenMetadata の契約と用語を、git に書き出す (`openmetadata-export-metadata.py`)。
+2. 工場の契約に、利用条件とアクセス方針を足す。
 3. リリースのときに、`products.json` と契約を OpenMetadata へ反映する処理を足す。
-4. git と OpenMetadata の差分を表示する検査を足す。
+4. 差分の表示と反映は `openmetadata-apply-metadata.py` で行う (削除、所有者、タグは反映しない)。実際の環境では未確認。
