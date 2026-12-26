@@ -7,7 +7,7 @@
 | 原則 | 判定 | 要点 |
 |---|---|---|
 | 1. 連携は必ずデータプロダクト経由 | おおむね対応 | 把握していた直接の連携はなくした。reward を使うときは置き換えが必要 |
-| 2. メタデータを一元管理 | 不十分 | 定義が複数の場所に分かれている |
+| 2. メタデータを一元管理 | 不十分 | 用語と契約の正は git に移した。OpenMetadata への反映は手動 |
 | 3. メタデータ管理は AI、人は判断 | 一部 | 監視と提案はあるが、登録は手作業のスクリプトが残る |
 | 4. ガードレール付き Gateway 経由 | 一部 | MCP の入口は Gateway で認証と認可をする。監査ログも出力する。正しいトークンでの確認が残る |
 
@@ -46,7 +46,7 @@
 | 用語、カタログ | OpenMetadata |
 
 用語とデータ契約の正は git (`datamesh-dataproducts` の `metadata/`) です。2026-12-26 に書き出しました (用語 119、契約 18)。
-工場の 8 つの契約には、同日に利用条件とアクセス方針を足して反映しました。`parts-catalog` の SLA はありません。
+工場の 8 つの契約には、同日に利用条件とアクセス方針を足して反映しました。続けて、保持期間 (3 件) と鮮度の目標 (仮) を足しました。コンパクションのトピックの 5 件は SLA が空で、可用性と更新の間隔は根拠がないので入れていません。
 OpenMetadata (1.13) は、データプロダクトの契約にスキーマと品質の条件を持てません。スキーマは `datamesh-dataproducts` の `.avsc` と Apicurio Registry で管理します。
 
 メタデータごとの正の場所と、その案は [一覧](metadata-sources.md) にあります。
@@ -63,12 +63,12 @@ OpenMetadata (1.13) は、データプロダクトの契約にスキーマと品
 | 項目 | 状況 |
 |---|---|
 | Connectivity Link | 2026-12-26 に DH へ MCP の Gateway (`mcp.<apps>`) と AuthPolicy (`ai-agent` レルム) を適用した。トークンなしと不正なトークンは 401。`admin` ロールの利用者だけを許可する。正しいトークンでの呼び出しは未確認 ([設計案](gateway-design.md)) |
-| 構築 | `script/connectivitylink.sh setup` と `deploy` で作る。`droneshop.sh up` には入っていない |
+| 構築 | `droneshop.sh up` の `gateway` ステージで作る (`ENABLE_MCP_GATEWAY=1` のときだけ)。作り直したクラスターでの通し実行は未確認 |
 | 認可 | MCP の入口は、Gateway で `admin` ロールだけを許可する。orchestrator は、agent 内のポリシー (`agent/orchestrator/policy.py`) で判定。OPA は使っていない |
 | 認証 | 有効 (`AUTH_ENFORCE=true`)。接続は Route から直接 |
 | レート制限 | ユーザー単位の制限は、RHCL の不具合で未解決 (quarkusdroneshop-ansible の `docs/connectivity-link.md`) |
 
 ## 直す順番の案
 
-1. 原則4: 正しいトークンで呼び出しを確かめる。Gateway の構築を `up` に入れる。Gateway の構築を `up` に入れる。
+1. 原則4: 正しいトークンで呼び出しを確かめる。
 2. 原則2: 反映を手動からリリースの流れに入れる。
