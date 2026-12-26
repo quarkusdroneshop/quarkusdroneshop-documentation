@@ -17,7 +17,7 @@
 
 | 使う側 | 直接使っているもの | 備考 |
 |---|---|---|
-| homeoffice (C) | B の inventory の REST API | 在庫管理の画面。参照と補充 (書き込み) の両方。データプロダクトと依頼トピックへの置き換えが必要 (未着手) |
+| homeoffice (C) | B の inventory の REST API (在庫の補充) | 参照はデータプロダクトに置き換え済み (2026-12-26)。補充の置き換えは [設計案](inventory-dataproduct-design.md) |
 | web (A) | B の生トピック `shop-bsite.rewards` | reward が未配備のため、そのまま |
 
 他ドメインの DB を直接参照する設定は、見つかりませんでした。
