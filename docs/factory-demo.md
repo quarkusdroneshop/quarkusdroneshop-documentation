@@ -1,0 +1,97 @@
+# ドローン受注生産デモ (工場デモ) の構成と状況
+
+要件の正は `quarkus-droneshop-demo-edge` リポジトリの `doc/request.md`、設計は `doc/design.md` です。この文書は、その要約と、2026-12-26 に確認した状況です。画面の操作は [操作マニュアル](manual/README.md) を参照してください。
+
+## 目的
+
+受注、生産管理、製造の3つのドメインが、自分のデータをデータプロダクトとして公開し、注文から配送までをつなぐデモです。見せることは次の4つです。
+
+1. 新しい利用者がすぐ使える
+2. 変更で他の部門を壊さない
+3. 設備が変わっても影響が広がらない
+4. 量と利用者と拠点が増えても、遅くならない
+
+## 構成
+
+```
+counter (A) → production-control (B) → qdca10 / qdca10pro (B: ファサード) → factory (F)
+```
+
+| サイト | アプリ |
+|---|---|
+| A (受注) | web、counter |
+| B (生産管理とバックオフィス) | production-control、qdca10、qdca10pro、inventory |
+| C (本部) | homeoffice、homeoffice-ui、homecustomer-ui |
+| F (工場) | factory。F クラスタができるまでは、模擬工場を B に置く |
+
+- 生産管理は、工場に依存しない形式の製造指示を出します。設備の形式への変換は qdca10 / qdca10pro が持ちます。
+- 模擬にするのは設備だけです。
+- トピックは、指示と返事 (`request-` / `response-`) と、データプロダクト (`dataproduct-`) を分けます。
+
+## 要件から変えた点
+
+| 変更 | 実装 |
+|---|---|
+| パーツの選び方 | 「機材 → カラー → オプション → 見積りと注文」の順。必須のパーツ区分はない |
+| 接続アダプター、注文追跡 | 別アプリにせず counter に入れた |
+| トピックの接頭辞 | `cmd-` から `request-` / `response-` へ |
+| データ契約の管理 | Git ではなく OpenMetadata で管理し、CI と ArgoCD の品質ゲートで差し止める |
+| qdca10 / qdca10pro | 停止せず、工場の手前のファサードにする |
+| 在庫切れの注文 | 断らずに受け付け、補充の時間を納期の目安に足す (ワークの棚の在庫は除く) |
+
+## 状況 (2026-12-26)
+
+クラスタは読み取りだけで確認しました。画面の操作や注文の通し確認は、この確認には含みません。
+
+| 項目 | 状況 |
+|---|---|
+| A | web、counter が稼働。counter の工場連携は有効 (`DRONESHOP_FACTORY_ENABLED=true`) |
+| B | production-control、factory (模擬)、qdca10、qdca10pro、inventory が稼働。ファサードは有効。サイト間の複製 (MirrorMaker2) は Ready |
+| C | homeoffice、homeoffice-ui、homecustomer-ui が稼働 |
+| F | 未作成 |
+
+残っている作業は [残件](#残件) にまとめます。
+
+## 残件
+
+### 配備と確認
+
+| 内容 | 状況 |
+|---|---|
+| production-control の push と配備 | 2コミット (部品表の統合、README) が未 push。B の画面には未反映 |
+| ArgoCD の OutOfSync | A: `datamesh-order-events`。C: `datamesh-assembly-lead-time-qdca10`、`-qdca10pro`、`datamesh-real-time-sales-trends` |
+| ArgoCD の比較エラー | B: `quarkusdroneshop-production-control` が `Unknown` (Route の差分を計算できない) |
+| クラスタでの通し確認 | QR コード注文、部品表による在庫の引き当て、購入履歴は未確認 |
+
+### 要件のうち未実装
+
+| 内容 | 要件 |
+|---|---|
+| 使う側の利用申請と承認 (Console)。今ある受付は Topic のデータプロダクト化 | F-12、場面2 |
+| 止めた変更と、影響を受ける利用者の Console 表示 (未確認) | F-26、場面3 |
+| 納期遵守分析 (delivery-analytics) | F-15 (必須) |
+| デモ操作画面 (壊してみる、初期化、効果のカウンター) | F-20、F-21、場面6 |
+| 注文追跡のデータプロダクト定義 (`dataproduct-order-tracking` は counter が出すが、datamesh-dataproducts に定義がない) | F-03 |
+| 工場と DC の間の AMQ Broker と、回線断への備え | N-03、N-04 |
+| 性能と同時利用の測定 | N-11〜N-14 |
+| AI による計画の作成、変換ルールの作成支援 | A-01〜A-09、場面4、5 (段階3) |
+| 実機のドライバー | 段階3。実機の通信仕様は未調査 |
+
+### 品質と運用
+
+| 内容 |
+|---|
+| データ契約の OpenMetadata への取り込みと、実際の OpenMetadata での品質ゲートの確認 |
+| 工場連携の E2E テストがない (品質ゲートの E2E の項目は0件で通る) |
+| inventory の在庫は再起動で初期値に戻る (`drop-and-create`) |
+| 機材の在庫は引き当ても消費もしない。画面の残数は引き当て済みの分を引いていない |
+| 切り替え前の生のトピックと Iceberg の過去の行に、実名が残る |
+| homeoffice の「システム」「設定」の画面は作り直していない |
+
+### 画面で気づいた点
+
+| 内容 |
+|---|
+| 購入履歴は、注文の直後でも「先にご注文ください」と出る |
+| 在庫のしきい値は、設定画面では % 表記だが、残数と比べている |
+| ショップのトップは「24 機種」だが、部品カタログは9機種 |
