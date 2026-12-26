@@ -2,7 +2,7 @@
 
 [README](../README.md) の4つの原則を、どこまで守れているかの記録です。原則は目標で、2026-12-26 の時点で完全に守れているものはありません。
 
-確認の方法は、アプリの設定とコードの読み取りと、DH・C クラスターの読み取りです。実際のメッセージの流れは調べていません。
+確認の方法は、アプリの設定とコードの読み取りと、DH・C クラスターの読み取りです。実際のメッセージの流れは、削除した 2 つのトピックの件数を除いて、調べていません。
 
 | 原則 | 判定 | 要点 |
 |---|---|---|
@@ -17,11 +17,8 @@
 
 | 使う側 | 直接使っているもの | 備考 |
 |---|---|---|
-| homeoffice (C) | B の inventory の REST API | 在庫管理の画面 |
-| inventory (B) | A の生トピック `shop-asite.inventory-in` | |
-| web (A) | B の生トピック `shop-bsite.rewards` | reward は未配備 |
-| homeoffice (C) | A の生トピック `shop-asite.loyalty-updates` | |
-| homeoffice (C) | `dataproduct-order-events` への書き込み (再試行の処理) | 修正済み、反映待ち (下の「直した違反」) |
+| homeoffice (C) | B の inventory の REST API | 在庫管理の画面。参照と補充 (書き込み) の両方。データプロダクトと依頼トピックへの置き換えが必要 (未着手) |
+| web (A) | B の生トピック `shop-bsite.rewards` | reward が未配備のため、そのまま |
 
 他ドメインの DB を直接参照する設定は、見つかりませんでした。
 
@@ -29,7 +26,9 @@
 
 | 違反 | 直し方 | 状況 |
 |---|---|---|
-| homeoffice が `dataproduct-order-events` に書いていた | 再試行の機能 (Support 画面の Retry ボタンと、書き込みの処理) をなくした。製造への送り直しは counter が自動で行う | コードは 2026-12-26 に main へ反映。C への配備は実施中 |
+| homeoffice が `dataproduct-order-events` に書いていた | 再試行の機能 (Support 画面の Retry ボタンと、書き込みの処理) をなくした。製造への送り直しは counter が自動で行う | 2026-12-26 に C へ反映済み |
+| inventory が A の `shop-asite.inventory-in` を読んでいた | 購読を削除した。書き手がなく、トピックの件数は 0。在庫の補充は REST で受ける | 2026-12-26 に B へ反映済み |
+| homeoffice が A の `shop-asite.loyalty-updates` を読んでいた | 購読を削除した。書き手がなく、トピックの件数は 0 | 2026-12-26 に C へ反映済み |
 
 書き込んでいたイベントは `ORDER_PLACED` で、qdca10 / qdca10pro はこのトピックを読まないため、再試行は製造に届いていなかったと考えられます (コードからの判断で、実機では確かめていません)。
 
@@ -65,5 +64,5 @@
 ## 直す順番の案
 
 1. 原則4: Gateway の構築を `up` に入れる。または、原則の文を実態 (agent 内で認可) に合わせる。
-2. 原則1: homeoffice から inventory への直接呼び出しをやめる。(データプロダクトへの再試行の書き込みは、修正済み)
+2. 原則1: homeoffice から inventory への直接呼び出しをやめる。
 3. 原則2: OpenMetadata に契約を取り込む。
