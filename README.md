@@ -29,6 +29,10 @@ QuarkusDroneShop の Data Mesh 化は、以下の原則に基づいて進めて�
 3. **メタデータ管理を AI エージェントに担わせる** — [datamesh-ai-agent-platform](https://github.com/nmushino/datamesh-ai-agent-platform) が、スキーマ登録・メタデータ検索・データ品質管理といった定型作業を自動化し、人間は「判断」だけに集中する
 4. **すべてのアクセスをガードレール付きの Gateway 経由にする** — AI エージェントや外部の MCP クライアントからのアクセスは、Red Hat Connectivity Link (MCP Gateway) + OPA によるガードレールを経由させ、認証・認可・レート制限・監査ログを統一的に効かせる
 
+### 原則の現状
+
+上の原則は目標です。2026-12-26 の時点で、完全に守れているものはありません (原則1と3は一部、2は不十分、4はほぼ未対応)。詳しくは [原則の現状](docs/principles-status.md) を参照してください。
+
 ### 目標(KPI)
 
 | 指標 | Before | After(目標) |
@@ -107,5 +111,6 @@ quarkusdroneshop-counter     qdca10pro               homeoffice-ui
 - [docs/provisioning.md](docs/provisioning.md) — プロビジョニング方法 (環境の構築)
 - [docs/release.md](docs/release.md) — アプリのリリース方法
 - [docs/manual/](docs/manual/README.md) — 操作マニュアル (画面キャプチャー付き)
+- [docs/principles-status.md](docs/principles-status.md) — Data Mesh の原則の現状
 - [docs/components.md](docs/components.md) — 各コンポーネントの詳細説明
 - [docs/worklog-2026-07-28-qdca10-lead-time-and-itemid.md](docs/worklog-2026-07-28-qdca10-lead-time-and-itemid.md) — QDCA10/QDCA10pro Assembly Lead Time データプロダクト安定化の作業ログ
