@@ -9,7 +9,7 @@
 | 1. 連携は必ずデータプロダクト経由 | おおむね対応 | 把握していた直接の連携はなくした。reward を使うときは置き換えが必要 |
 | 2. メタデータを一元管理 | 不十分 | 定義が複数の場所に分かれている |
 | 3. メタデータ管理は AI、人は判断 | 一部 | 監視と提案はあるが、登録は手作業のスクリプトが残る |
-| 4. ガードレール付き Gateway 経由 | 一部 | MCP の入口は Gateway で認証する。認可と監査ログは未定義 |
+| 4. ガードレール付き Gateway 経由 | 一部 | MCP の入口は Gateway で認証と認可をする。監査ログは反映前 |
 
 ## 原則1: データプロダクト経由の連携
 
@@ -57,13 +57,13 @@
 
 | 項目 | 状況 |
 |---|---|
-| Connectivity Link | 2026-12-26 に DH へ MCP の Gateway (`mcp.<apps>`) と AuthPolicy (`ai-agent` レルム) を適用した。トークンなしと不正なトークンは 401。正しいトークンでの呼び出しは未確認 ([設計案](gateway-design.md)) |
+| Connectivity Link | 2026-12-26 に DH へ MCP の Gateway (`mcp.<apps>`) と AuthPolicy (`ai-agent` レルム) を適用した。トークンなしと不正なトークンは 401。`admin` ロールの利用者だけを許可する。正しいトークンでの呼び出しは未確認 ([設計案](gateway-design.md)) |
 | 構築 | `script/connectivitylink.sh setup` と `deploy` で作る。`droneshop.sh up` には入っていない |
-| 認可 | OPA は使っていない。agent 内のポリシー (`agent/orchestrator/policy.py`) で判定 |
+| 認可 | MCP の入口は、Gateway で `admin` ロールだけを許可する。orchestrator は、agent 内のポリシー (`agent/orchestrator/policy.py`) で判定。OPA は使っていない |
 | 認証 | 有効 (`AUTH_ENFORCE=true`)。接続は Route から直接 |
 | レート制限 | ユーザー単位の制限は、RHCL の不具合で未解決 (quarkusdroneshop-ansible の `docs/connectivity-link.md`) |
 
 ## 直す順番の案
 
-1. 原則4: 認可の条件と監査ログを決める。Gateway の構築を `up` に入れる。
+1. 原則4: 監査ログを反映する。Gateway の構築を `up` に入れる。
 2. 原則2: OpenMetadata に契約を取り込む。
