@@ -1,4 +1,4 @@
-# Data Mesh の原則の現状 (2026-12-26)
+# Data Mesh の原則の現状 (2026-12-27)
 
 [README](../README.md) の4つの原則を、どこまで守れているかの記録です。原則は目標で、2026-12-26 の時点で完全に守れているものはありません。
 
@@ -45,7 +45,7 @@
 | 接続の宣言 | datamesh-console の `products.json` |
 | 用語、カタログ | OpenMetadata |
 
-用語とデータ契約の正は git (`datamesh-dataproducts` の `metadata/`) です。2026-12-26 に書き出しました (用語 119、契約 18)。
+用語とデータ契約の正は git (`datamesh-dataproducts` の `metadata/`) です。2026-12-26 に書き出しました (用語 119、契約 18)。12-27 に `order-tracking` と `delivery-performance` の契約を足し、git では 20 件です (この 2 件は OpenMetadata に未登録)。
 工場の 8 つの契約には、同日に利用条件とアクセス方針を足して反映しました。続けて、保持期間 (3 件) と鮮度の目標 (仮) を足しました。コンパクションのトピックの 5 件は SLA が空で、可用性と更新の間隔は根拠がないので入れていません。
 OpenMetadata (1.13) は、データプロダクトの契約にスキーマと品質の条件を持てません。スキーマは `datamesh-dataproducts` の `.avsc` と Apicurio Registry で管理します。
 
@@ -68,7 +68,20 @@ OpenMetadata (1.13) は、データプロダクトの契約にスキーマと品
 | 認証 | 有効 (`AUTH_ENFORCE=true`)。接続は Route から直接 |
 | レート制限 | ユーザー単位の制限は、RHCL の不具合で未解決 (quarkusdroneshop-ansible の `docs/connectivity-link.md`) |
 
-## 残件 (2026-12-26 時点)
+## 違反の巡回
+
+`datamesh-dataproducts` の `principles/check.py` が、原則 1 と 2 をリポジトリから調べます。DH の CronJob `datamesh-principle-check` (`ai-agent-platform`) が毎日 6 時 (日本時間) に実行し、違反があれば Job が失敗します。
+
+```
+python3 principles/check.py --repos <リポジトリを並べたフォルダー>
+```
+
+- 2026-12-27 の結果は、違反 0 件です。
+- デプロイ時の環境変数での上書き、コードの中で組み立てる接続先、原則 3 と 4 は調べません。「違反 0 件」は、違反がないことを示すものではありません。
+- 通知はありません。結果は Job の状態とログで見ます。
+- このスクリプトで見つけた `dataproduct-parts-stock` の所有の食い違いは、`products.json` の所有を `inventory` に直しました (Console に配備済み)。
+
+## 残件 (2026-12-27 時点)
 
 ### 確認が残っているもの
 
@@ -77,6 +90,8 @@ OpenMetadata (1.13) は、データプロダクトの契約にスキーマと品
 | 原則4: MCP の Gateway を正しいトークンで確認する (`admin` は 200、他は 403、監査の行に利用者が出る) | 利用者本人のトークン |
 | 原則4: `up` の `gateway` ステージを、作り直したクラスターで通しで実行する | クラスターの作り直し |
 | 原則1: 部品の補充の依頼を、実機で流す | テストの依頼 1 件 |
+| 原則2: `parts-stock` の OpenMetadata のドメインを `InventoryManagement` に移す (`openmetadata-move-domain.py`) | 利用者本人のトークン |
+| 原則2: `order-tracking` と `delivery-performance` を OpenMetadata に登録する | 登録の作業と、利用者本人のトークン |
 | 原則2: `openmetadata-apply-metadata.py` の作成と用語の反映 (契約の上書きは確認済み) | 作り直したクラスター、または試しの 1 件 |
 
 ### 判断が要るもの
@@ -97,5 +112,6 @@ OpenMetadata (1.13) は、データプロダクトの契約にスキーマと品
 | 原則2: git から OpenMetadata への反映を、リリースの流れに入れる |
 | 原則3: 登録のリードタイム (Console の `/api/proposals/metrics`) を定期的に記録する |
 | 原則4: `down` に Gateway の削除を入れる |
+| 巡回の結果を Console の「変更検知」に出す |
 
 利用者ごとのレート制限は、RHCL の不具合のため対応できない。
