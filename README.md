@@ -102,5 +102,6 @@ quarkusdroneshop-counter     qdca10pro               homeoffice-ui
 
 ## 参考
 
+- [docs/manual/](docs/manual/README.md) — 操作マニュアル (画面キャプチャー付き)
 - [docs/components.md](docs/components.md) — 各コンポーネントの詳細説明
 - [docs/worklog-2026-07-28-qdca10-lead-time-and-itemid.md](docs/worklog-2026-07-28-qdca10-lead-time-and-itemid.md) — QDCA10/QDCA10pro Assembly Lead Time データプロダクト安定化の作業ログ
