@@ -79,7 +79,7 @@ python3 principles/check.py --repos <リポジトリを並べたフォルダー>
 - 2026-12-27 の結果は、違反 0 件です。
 - デプロイ時の環境変数での上書き、コードの中で組み立てる接続先、原則 3 と 4 は調べません。「違反 0 件」は、違反がないことを示すものではありません。
 - 通知はありません。結果は Job の状態とログで見ます。
-- このスクリプトで見つけた `dataproduct-parts-stock` の所有の食い違いは、`products.json` の所有を `inventory` に直しました (Console に配備済み)。
+- このスクリプトで見つけた `dataproduct-parts-stock` の所有の食い違いは、`products.json` の所有を `inventory` に直しました (Console に配備済み)。OpenMetadata のドメインも `InventoryManagement` に移しました。
 
 ## 残件 (2026-12-27 時点)
 
@@ -90,7 +90,6 @@ python3 principles/check.py --repos <リポジトリを並べたフォルダー>
 | 原則4: MCP の Gateway を正しいトークンで確認する (`admin` は 200、他は 403、監査の行に利用者が出る) | 利用者本人のトークン |
 | 原則4: `up` の `gateway` ステージを、作り直したクラスターで通しで実行する | クラスターの作り直し |
 | 原則1: 部品の補充の依頼を、実機で流す | テストの依頼 1 件 |
-| 原則2: `parts-stock` の OpenMetadata のドメインを `InventoryManagement` に移す (`openmetadata-move-domain.py`) | 利用者本人のトークン |
 | 原則2: `order-tracking` と `delivery-performance` を OpenMetadata に登録する | 登録の作業と、利用者本人のトークン |
 | 原則2: `openmetadata-apply-metadata.py` の作成と用語の反映 (契約の上書きは確認済み) | 作り直したクラスター、または試しの 1 件 |
 
