@@ -23,7 +23,9 @@ counter (A) → production-control (B) → qdca10 / qdca10pro (B: ファサー�
 | B (生産管理とバックオフィス) | production-control、qdca10、qdca10pro、inventory |
 | C (本部) | homeoffice、homeoffice-ui、homecustomer-ui |
 | F (工場) | factory。F クラスタができるまでは、模擬工場を B に置く |
+| DH (共通基盤) | Datamesh Console (OpsManager を含む)、OpenMetadata、Developer Hub、AI Agent Platform、Keycloak、OpenShift AI (モデルのサービング) |
 
+- DH は注文の流れに入りません。A、B、C のデータプロダクトのカタログと契約の管理、利用申請、止めた変更の表示、カオスモンキーの操作を受け持ちます。
 - 生産管理は、工場に依存しない形式の製造指示を出します。設備の形式への変換は qdca10 / qdca10pro が持ちます。
 - 模擬にするのは設備だけです。
 - トピックは、指示と返事 (`request-` / `response-`) と、データプロダクト (`dataproduct-`) を分けます。
@@ -48,6 +50,7 @@ counter (A) → production-control (B) → qdca10 / qdca10pro (B: ファサー�
 | A | web、counter が稼働。counter の工場連携は有効 (`DRONESHOP_FACTORY_ENABLED=true`) |
 | B | production-control、factory (模擬)、qdca10、qdca10pro、inventory が稼働。ファサードは有効。サイト間の複製 (MirrorMaker2) は Ready |
 | C | homeoffice、homeoffice-ui、homecustomer-ui が稼働 |
+| DH | Datamesh Console、OpenMetadata、Developer Hub、AI Agent Platform、Keycloak の Deployment / StatefulSet があることを確認 (各画面の動作は、この確認に含まない) |
 | F | 未作成 |
 
 残っている作業は [残件](#残件) にまとめます。
@@ -72,7 +75,7 @@ counter (A) → production-control (B) → qdca10 / qdca10pro (B: ファサー�
 |---|---|---|
 | 使う側の利用申請と承認 (Console) | F-12、場面2 | DH に反映済み。画面での申請と承認の確認。承認しても Kafka の接続は制限しない (認証なし)。承認者が所有チームかは確かめない |
 | 配備前に止めた変更と、影響を受ける利用者の Console 表示 | F-26、場面3 | 画面は DH に反映済み。品質ゲートから知らせる Pipeline 定義の適用と、列名の変更で止まることの確認 |
-| 納期遵守分析 (`dataproduct-delivery-performance`、homeoffice の「納期遵守」画面) | F-15 (必須) | B の Iceberg テーブル作成、ArgoCD への登録と Sync、C の homeoffice の backend と UI のビルドと配備。工場側の形式を Flink が読めるかは未確認 |
+| 納期遵守分析 (`dataproduct-delivery-performance`、homeoffice の「納期遵守」画面) | F-15 (必須) | B に反映し、ジョブが動いて明細 13 件が出たことを確認。Iceberg と Trino で値を読む確認、Trino の view の作成、C の homeoffice の backend と UI のビルドと配備が残る |
 | カオスモンキー (回線の切断、アプリの停止、負荷、定常状態の測定と判定) | F-20、場面6 | 画面は DH に反映済み。接続先、トークン、権限 (`deploy/demo/rbac.yaml`) の設定と、実際の停止と復旧の確認 |
 | 注文追跡のデータプロダクト定義 (`dataproduct-order-tracking`) | F-03 | 定義を登録した。処理は counter が担うので、配備するものはない |
 
