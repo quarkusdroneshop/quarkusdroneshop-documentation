@@ -14,7 +14,7 @@ Gateway を通すのは、**AI エージェントと外部の MCP クライア�
 | 入口 | 利用者 | 認証 (Keycloak realm) | 今の定義 |
 |---|---|---|---|
 | `agent-api.<apps>` → orchestrator | watcher、Developer Hub、外部の API クライアント | `ai-agent` | `openshift/agent-gateway.yaml` |
-| `mcp.<apps>` → mcp-server | 外部の MCP クライアント | `drone-platform` | `openshift/mcp-gateway*.yaml` |
+| `mcp.<apps>` → mcp-server | 外部の MCP クライアント | `ai-agent` | `openshift/mcp-gateway*.yaml` |
 
 mcp-server は、自分ではトークンを検証しない。今の定義には Route が無いので、外に公開するときは必ず Gateway を通す。
 
