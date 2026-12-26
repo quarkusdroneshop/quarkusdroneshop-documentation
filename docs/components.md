@@ -12,7 +12,7 @@ OpenShift 環境構築を自動化するリポジトリ。Ansible Playbook と�
 
 ### 役割
 
-- **3サイト構成の基盤**: Aサイト(quarkusdroneshop-web, quarkusdroneshop-counter)/ Bサイト(qdca10, qdca10pro, inventory)/ Cサイト(homeoffice-backend, homeoffice-ui, homecustomer-ui)それぞれに対して `./script/ocpdeploy.sh setup` で環境を構築する
+- **3サイト構成の基盤**: Aサイト(quarkusdroneshop-web, quarkusdroneshop-counter)/ Bサイト(production-control, qdca10, qdca10pro, inventory, factory)/ Cサイト(homeoffice-backend, homeoffice-ui, homecustomer-ui)それぞれに対して `./script/ocpdeploy.sh setup` で環境を構築する
 - **サイト間連携**: Skupper(VAN)によるサイト間ネットワーク接続、Kafka MirrorMaker2 によるトピックミラーリング
 - **データプロダクト基盤**: Flink Kubernetes Operator + Trino(Helm)のセットアップ、Apicurio へのスキーマ登録、Flink ジョブの投入(`ocpdeploy.sh dataproducts *`)
 - **MCP Gateway**: Red Hat Connectivity Link(rhcl-operator)のインストールと、Gateway/HTTPRoute/AuthPolicy/RateLimitPolicy のデプロイ(`script/connectivitylink.sh`)
@@ -21,6 +21,41 @@ OpenShift 環境構築を自動化するリポジトリ。Ansible Playbook と�
 ### なぜこの構成か
 
 複数サイトにまたがるドメインサービスを個別に手作業で構築すると、環境ごとの設定差異(ドメイン名、証明書、トークン等)が蓄積し再現性が失われる。すべてのセットアップ手順をコード化することで、3サイトのどれであっても同じ手順で同じ結果を再現できるようにしている。
+
+---
+
+## quarkusdroneshop-production-control
+
+https://github.com/quarkusdroneshop/quarkusdroneshop-production-control
+
+生産管理のアプリ (B サイト、Quarkus、PostgreSQL)。
+
+- **受信:** `request-production-order`、`response-work-order`、工場の進み具合・設備・倉庫のデータプロダクト、部品の在庫
+- **送信:** `response-production-order`、`request-work-order`、部品カタログ・納期見込み・生産計画・生産実績のデータプロダクト
+- **部品:** 注文の部品を引き当て、足りなければ「補充待ち」にする。良品が完了すると、消費の指示を inventory へ送る
+- **特急:** ほかの注文の回答納期を超えない範囲で、前に割り込む
+- **画面:** `/admin` (判断待ち、設備の状態、部品カタログ)、`/admin/matrix` (対応表と在庫)。Keycloak の `operator` ロールが必要
+
+---
+
+## quarkusdroneshop-factory
+
+https://github.com/quarkusdroneshop/quarkusdroneshop-factory
+
+模擬工場 (Quarkus、H2)。工場クラスタ F ができるまでは B サイトで動かす。
+
+- **受信:** `request-factory-job` (設備の形式の指示)
+- **送信:** `response-factory-job`、`dataproduct-process-progress`、`dataproduct-equipment-status`、`dataproduct-warehouse-stock`
+- **模擬:** 出庫、搬送、加工、仕分けの4工程。模擬なのは設備だけで、`EquipmentDriver` を差し替えると実機につながる
+- **管理 API:** `/sim/state`、`/sim/reset`、`/sim/faults` (`X-Admin-Token` が必要)
+
+---
+
+## quarkusdroneshop-homecustomer-ui
+
+https://github.com/quarkusdroneshop/quarkusdroneshop-homecustomer-ui
+
+顧客プロファイル (Customer 360) の画面 (C サイト、React + TypeScript)。homeoffice の GraphQL (`customer360`、`customerPurchases`) から、仮名化した顧客の情報と購入履歴を表示する。画面は1つで、データの更新はしない。
 
 ---
 
@@ -39,16 +74,42 @@ QuarkusDroneShop におけるドメイン間のイベント処理・データア
 
 ### データプロダクト一覧
 
-| データプロダクト | 内容 |
-|---|---|
-| [OrderEvents](https://github.com/nmushino/datamesh-dataproducts/tree/main/dataproduct/dataproduct-order-events) | 全ドメイン(Counter / QDCA10 / QDCA10pro / Homeoffice / Web)の注文関連イベントを正規化・統合した、データプロダクト基盤のハブ |
-| [Real-time Sales Trends](https://github.com/nmushino/datamesh-dataproducts/tree/main/dataproduct/dataproduct-real-time-sales-trends) | OrderEvents を土台に、商品別の売上をリアルタイムウィンドウ集計 |
-| [Dataproduct Inventory Event](https://github.com/nmushino/datamesh-dataproducts/tree/main/dataproduct/dataproduct-inventory-event) | inventory の在庫増減イベントから、部品(SKU)別の現在庫・在庫履歴を再構成 (旧名 Drone Component Stock) |
-| [Inventory Analytics](https://github.com/nmushino/datamesh-dataproducts/tree/main/dataproduct/dataproduct-inventory-analytics) | Dataproduct Inventory Event と OrderEvents を突き合わせ、部品の消費速度・欠品リスクを分析(ドメイン内部の Postgres には一切アクセスしない) |
-| [Assembly Lead Time QDCA10 / QDCA10pro](https://github.com/nmushino/datamesh-dataproducts/tree/main/dataproduct/dataproduct-assembly-lead-time-qdca10) | OrderEvents の明細ステータス変更イベントから、`PLACED → IN_PROGRESS → FULFILLED` の組立リードタイムを算出 |
-| [Customer 360](https://github.com/nmushino/datamesh-dataproducts/tree/main/dataproduct/dataproduct-customer-360) | 複数ドメインのイベント・CDC を顧客IDで統合した単一プロファイルビュー。PII を含むため Trino 側でマスキング必須 |
+定義は18件です。
 
-各データプロダクトは `schema/`(Apicurio 登録用 Avro スキーマ)・`flink/`(Flink SQL Job)・`iceberg/`(Iceberg テーブル DDL)・`trino/`(Trino 公開ビュー定義)の4系統を持つ。
+#### Flink などで作るもの (10件)
+
+| データプロダクト | サイト | 内容 |
+|---|---|---|
+| [OrderEvents](https://github.com/nmushino/datamesh-dataproducts/tree/main/dataproduct/dataproduct-order-events) | A | 全ドメインの注文イベントを正規化・統合した、データプロダクト基盤のハブ |
+| [Real-time Sales Trends](https://github.com/nmushino/datamesh-dataproducts/tree/main/dataproduct/dataproduct-real-time-sales-trends) | C | 商品別の売上をリアルタイムに集計 (5分、日次) |
+| [Dataproduct Inventory Event](https://github.com/nmushino/datamesh-dataproducts/tree/main/dataproduct/dataproduct-inventory-event) | B | 在庫の増減イベントから、部品 (SKU) 別の現在庫と履歴を再構成 (旧名 Drone Component Stock) |
+| [Inventory Analytics](https://github.com/nmushino/datamesh-dataproducts/tree/main/dataproduct/dataproduct-inventory-analytics) | B | 部品の消費速度と欠品リスクを分析 |
+| [Assembly Order Work](https://github.com/nmushino/datamesh-dataproducts/tree/main/dataproduct/dataproduct-assembly-order-work) | B | Counter が QDCA10 / QDCA10pro に依頼した組立業務を、在庫と束ねた明細ごとの現在状態。注文の流れで Counter と組立の間に入る |
+| [Assembly Line QDCA10](https://github.com/nmushino/datamesh-dataproducts/tree/main/dataproduct/dataproduct-assembly-line-qdca10) / [QDCA10pro](https://github.com/nmushino/datamesh-dataproducts/tree/main/dataproduct/dataproduct-assembly-line-qdca10pro) | B | 組立完了の通知 (`orders-up`) をガバナンス対象にしたもの。発行は QDCA のサービスで、Flink ジョブはない (旧名 Assembly Result) |
+| [Assembly Lead Time QDCA10](https://github.com/nmushino/datamesh-dataproducts/tree/main/dataproduct/dataproduct-assembly-lead-time-qdca10) / [QDCA10pro](https://github.com/nmushino/datamesh-dataproducts/tree/main/dataproduct/dataproduct-assembly-lead-time-qdca10pro) | C | `PLACED → IN_PROGRESS → FULFILLED` の組立リードタイム |
+| [Customer 360](https://github.com/nmushino/datamesh-dataproducts/tree/main/dataproduct/dataproduct-customer-360) | B | OrderEvents から顧客プロファイルを作る。個人情報を含むため Trino 側でマスキングする |
+
+#### アプリがトピックに直接発行するもの (8件)
+
+生産管理と工場の方式で使います。Flink ジョブはありません。トピック名は `dataproduct-<名前>` です。
+
+| データプロダクト | 発行するアプリ | 内容 |
+|---|---|---|
+| [Parts Catalog](https://github.com/nmushino/datamesh-dataproducts/tree/main/dataproduct/dataproduct-parts-catalog) | production-control | 部品と組み合わせの条件 |
+| [Parts Stock](https://github.com/nmushino/datamesh-dataproducts/tree/main/dataproduct/dataproduct-parts-stock) | inventory | オプション部品の在庫 |
+| [Delivery Estimate](https://github.com/nmushino/datamesh-dataproducts/tree/main/dataproduct/dataproduct-delivery-estimate) | production-control | 納期の見込み |
+| [Production Plan](https://github.com/nmushino/datamesh-dataproducts/tree/main/dataproduct/dataproduct-production-plan) | production-control | 指図ごとの生産計画 |
+| [Production Result](https://github.com/nmushino/datamesh-dataproducts/tree/main/dataproduct/dataproduct-production-result) | production-control | 指図ごとの生産実績 |
+| [Process Progress](https://github.com/nmushino/datamesh-dataproducts/tree/main/dataproduct/dataproduct-process-progress) | factory | 工程の開始・完了・失敗 |
+| [Equipment Status](https://github.com/nmushino/datamesh-dataproducts/tree/main/dataproduct/dataproduct-equipment-status) | factory | 設備の状態 |
+| [Warehouse Stock](https://github.com/nmushino/datamesh-dataproducts/tree/main/dataproduct/dataproduct-warehouse-stock) | factory | 倉庫の棚ごとの在庫 |
+
+### ディレクトリと配備
+
+- `dataproduct/dataproduct-<名前>/`: 定義 (`schema/`、必要に応じて `flink/`、`iceberg/`、`trino/`、`deploy/`)
+- `sites/<asite|bsite|csite>/<名前>/`: サイトごとの値。ArgoCD の Application が参照する
+- リリースは ArgoCD の Application `datamesh-<名前>` を手動で Sync する。スキーマの登録 (互換性違反は停止) のあと、Flink ジョブを入れ替える ([手順](https://github.com/nmushino/datamesh-dataproducts/blob/main/docs/argocd-release.md))
+- 新しいトピックのデータプロダクト化は、Developer Hub → Datamesh Console の承認 → 検査 → ArgoCD の Sync の順に進める
 
 ### 認証・認可
 

@@ -48,9 +48,10 @@ QuarkusDroneShop の Data Mesh 化は、以下の原則に基づいて進めて�
 
 ```
 [Aサイト]                    [Bサイト]                [Cサイト]
-quarkusdroneshop-web         qdca10                  homeoffice
-quarkusdroneshop-counter     qdca10pro               homeoffice-ui
+quarkusdroneshop-web         production-control      homeoffice
+quarkusdroneshop-counter     qdca10 / qdca10pro      homeoffice-ui
                              inventory               homecustomer-ui
+                             factory (模擬工場)
 
          ↕ Skupper (VAN)  ↕ KafkaMirrorMaker2 ↕
 
@@ -92,12 +93,14 @@ quarkusdroneshop-counter     qdca10pro               homeoffice-ui
 |---|---|---|
 | [quarkusdroneshop-web](https://github.com/quarkusdroneshop/quarkusdroneshop-web) | A | Web フロントエンド。注文受付 REST API と、注文ステータスを SSE でリアルタイムに通知するダッシュボードを提供し、`orders-in` へ注文を発行して counter に渡す(Quarkus) |
 | [quarkusdroneshop-counter](https://github.com/quarkusdroneshop/quarkusdroneshop-counter) | A | 注文調整サービス。Web から注文を受けて PostgreSQL に記録し、製造完了 (OrderEvents 経由) を Web に通知する。QDCA10/QDCA10pro への注文の通知は、OrderEvents (データプロダクト) 経由 |
-| [quarkusdroneshop-qdca10](https://github.com/quarkusdroneshop/quarkusdroneshop-qdca10) | B | ドリンク製造マイクロサービス(QDCA10モデル)。注文チケットを受けて製造ロジックを実行し、完了/欠品を通知する |
-| [quarkusdroneshop-qdca10pro](https://github.com/quarkusdroneshop/quarkusdroneshop-qdca10pro) | B | ドリンク製造マイクロサービス(QDCA10Proモデル、エスプレッソ系担当)。QDCA10 と同様の役割 |
+| [quarkusdroneshop-qdca10](https://github.com/quarkusdroneshop/quarkusdroneshop-qdca10) | B | QD-A10 シリーズの製造の受け口。生産管理の製造指示を設備の形式に変えて工場へ送り、返事を戻す (ファサード) |
+| [quarkusdroneshop-qdca10pro](https://github.com/quarkusdroneshop/quarkusdroneshop-qdca10pro) | B | QD-A10 Pro シリーズの製造の受け口。QDCA10 と同じ役割 |
+| [quarkusdroneshop-production-control](https://github.com/quarkusdroneshop/quarkusdroneshop-production-control) | B | 生産管理。生産指示を受けて部品の在庫を引き当て、受付順に計画し (特急あり)、製造指示を工場へ送る。担当者画面 (判断待ち、部品カタログ、対応表と在庫) を持つ |
+| [quarkusdroneshop-factory](https://github.com/quarkusdroneshop/quarkusdroneshop-factory) | B (将来は F) | 模擬工場。出庫、搬送、加工、仕分けの4工程を模擬し、進み具合・設備の状態・倉庫の在庫をデータプロダクトとして発行する。実機に差し替えられる |
 | [quarkusdroneshop-inventory](https://github.com/quarkusdroneshop/quarkusdroneshop-inventory) | B | 在庫管理サービス。製造サービスからの欠品(86'd)イベントを受け、補充コマンドを処理する |
 | [quarkusdroneshop-homeoffice](https://github.com/quarkusdroneshop/quarkusdroneshop-homeoffice) | C | 複数店舗の売上・注文データを集計する GraphQL API バックエンド(homeoffice-ui 向け) |
 | [quarkusdroneshop-homeoffice-ui](https://github.com/quarkusdroneshop/quarkusdroneshop-homeoffice-ui) | C | ホームオフィス向けダッシュボード UI。売上チャート・ライブ注文ボード・在庫アラートを表示する(React + TypeScript) |
-| [quarkusdroneshop-homecustomer-ui](https://github.com/quarkusdroneshop/quarkusdroneshop-homecustomer-ui) | C | 顧客向けフロントエンド。homeoffice-ui と同じ構成の React アプリで、GraphQL 経由で homeoffice に接続し、Customer 360 を表示する(React + TypeScript) |
+| [quarkusdroneshop-homecustomer-ui](https://github.com/quarkusdroneshop/quarkusdroneshop-homecustomer-ui) | C | 顧客プロファイル (Customer 360) の画面。homeoffice の GraphQL から、仮名化 (masked) した顧客の一覧と購入履歴を表示する (React + TypeScript) |
 | [quarkusdroneshop-reward](https://github.com/quarkusdroneshop/quarkusdroneshop-reward) | B | ロイヤルティのリワード (ポイント) を扱う新規マイクロサービス。仕様 (`specs/`) から AI エージェントが実装する評価の対象で、`rewards` トピックを出す |
 
 いずれも Quarkus(homeoffice-ui と homecustomer-ui のみ React)で実装されており、ドメイン間はこれまで Kafka トピックの直接購読で連携していた。この直接連携を [datamesh-dataproducts](https://github.com/nmushino/datamesh-dataproducts) 経由に置き換えていくこと、及び最新のコンポーネント、ライブラリを整理し、最終的には、Enterprise Nervous System を目指す。
