@@ -1,0 +1,46 @@
+# プロビジョニング方法
+
+droneshop のデモ環境は、[quarkusdroneshop-ansible](https://github.com/quarkusdroneshop/quarkusdroneshop-ansible) で構築します。ここでは概要だけを示します。詳しい手順は、そのリポジトリの文書を参照してください。
+
+## 概要
+
+入口は `droneshop.sh` です。Operator の導入、ミドルウェア、サイト間の接続、アプリの CI/CD、データプロダクトを、決まった順に構築します。
+
+| 層 | 使うもの |
+|---|---|
+| Operator とミドルウェア | Ansible |
+| サイト間の接続 | Skupper、KafkaMirrorMaker2 |
+| アプリの配備 | Tekton、Argo CD |
+| 実行画面 | Runner (ブラウザーから `droneshop.sh` を実行する) |
+
+構築先は、A (受注)、B (生産管理と製造)、C (本部)、DH (Developer Hub、OpenMetadata、AI Agent) の OpenShift クラスターです。F (工場) は任意です。
+
+## 流れ
+
+```bash
+./droneshop.sh init
+```
+
+```bash
+./droneshop.sh up --dry-run
+```
+
+```bash
+./droneshop.sh up
+```
+
+```bash
+./droneshop.sh verify
+```
+
+`up` だけでは終わりません。Argo CD の Sync と、工場連携の有効化などを手で行います ([構築ガイド](https://github.com/quarkusdroneshop/quarkusdroneshop-ansible/blob/master/docs/build-guide.md) の 3.4)。
+
+## 詳しい文書
+
+| 文書 | 内容 |
+|---|---|
+| [構築ガイド](https://github.com/quarkusdroneshop/quarkusdroneshop-ansible/blob/master/docs/build-guide.md) | プロビジョニングの方法、事前準備、構築の手順、ステージ一覧 |
+| [Runner の使い方](https://github.com/quarkusdroneshop/quarkusdroneshop-ansible/blob/master/docs/runner.md) | 起動と画面の操作 |
+| [運用手順書](https://github.com/quarkusdroneshop/quarkusdroneshop-ansible/blob/master/docs/runbook.md) | コマンド、日常の運用、トラブルシュート |
+
+アプリを直して反映する手順は、[アプリのリリース方法](release.md) を参照してください。

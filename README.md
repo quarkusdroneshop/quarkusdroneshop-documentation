@@ -104,6 +104,7 @@ quarkusdroneshop-counter     qdca10pro               homeoffice-ui
 
 - [docs/factory-demo.md](docs/factory-demo.md) — 工場デモの構成、状況、残件
 - [docs/changes/](docs/changes/2026-12-22_26/README.md) — 変更内容のまとめ (最新は 2026-12-22 〜 26)
+- [docs/provisioning.md](docs/provisioning.md) — プロビジョニング方法 (環境の構築)
 - [docs/release.md](docs/release.md) — アプリのリリース方法
 - [docs/manual/](docs/manual/README.md) — 操作マニュアル (画面キャプチャー付き)
 - [docs/components.md](docs/components.md) — 各コンポーネントの詳細説明
