@@ -56,12 +56,14 @@ counter (A) → production-control (B) → qdca10 / qdca10pro (B: ファサー�
 
 ### 配備と確認
 
+2026-12-26 10時ごろの状態です。
+
 | 内容 | 状況 |
 |---|---|
-| production-control の push と配備 | 2コミット (部品表の統合、README) が未 push。B の画面には未反映 |
-| ArgoCD の OutOfSync | A: `datamesh-order-events`。C: `datamesh-assembly-lead-time-qdca10`、`-qdca10pro`、`datamesh-real-time-sales-trends` |
-| ArgoCD の比較エラー | B: `quarkusdroneshop-production-control` が `Unknown` (Route の差分を計算できない) |
-| クラスタでの通し確認 | QR コード注文、部品表による在庫の引き当て、購入履歴は未確認 |
+| production-control の配備 | 反映済み。部品表は「対応表と在庫」の画面に統合した |
+| ArgoCD の OutOfSync (A、C) | 内容は反映済み。残っているのは、不要になった古い ConfigMap と Job (A: `datamesh-order-events`。C: `datamesh-assembly-lead-time-qdca10`、`-qdca10pro`、`datamesh-real-time-sales-trends`) |
+| ArgoCD の比較エラー (B) | 解消 (アプリケーションコントローラーの再起動) |
+| クラスタでの通し確認 (QR コード注文、部品表による在庫の引き当て、購入履歴) | 確認済み |
 
 ### 要件のうち未実装
 
