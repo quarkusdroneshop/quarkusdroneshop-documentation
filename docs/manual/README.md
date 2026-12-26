@@ -11,6 +11,7 @@
 | [3. 生産管理](03-production-control.md) | quarkusdroneshop-production-control | 生産の担当者 |
 | [4. バックオフィス](04-homeoffice.md) | quarkusdroneshop-homeoffice-ui、homecustomer-ui | 本部の担当者 |
 | [5. マイクロサービス一覧](05-services.md) | 全サービス (画面のないものを含む) | 全員 |
+| [アプリのリリース方法](../release.md) | 全サービス | 開発者、運用者 |
 
 Datamesh Console、Developer Hub、OpenMetadata など、データメッシュ基盤側の画面は、このマニュアルの対象外です。
 
