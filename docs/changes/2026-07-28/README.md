@@ -25,7 +25,7 @@
 
 - 明細(line item)の `itemId` は `dataproduct-order-events` (PLACED) と `orders-up` (FULFILLED) を突合する唯一のキーだが、ブラウザ側の `shop.js` がカート追加時・即時注文時のどちらの経路でも `itemId` を採番せずにサーバへ送信していた。
 - Java 側 (`OrderLineItem`, `OrderService`, `RestResource` 等) には元々 `itemId` の受け皿は存在しており、バグはフロントエンドのみ。
-- 修正: `shop.js` の2箇所([js/shop.js](../../quarkusdroneshop-web/src/main/resources/META-INF/resources/js/shop.js) 相当)で `uuidv4()` により `itemId` を採番するよう変更。
+- 修正: `shop.js` の2箇所([js/shop.js](../../../../quarkusdroneshop-web/src/main/resources/META-INF/resources/js/shop.js) 相当)で `uuidv4()` により `itemId` を採番するよう変更。
   - PR: `quarkusdroneshop-web#1`(ブランチ `fix/web-line-item-itemid`)
 
 ### 3.2 副次的に発覚・修正した CI/ビルド不具合(quarkusdroneshop-web)

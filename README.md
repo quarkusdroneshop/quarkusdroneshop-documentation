@@ -107,10 +107,9 @@ quarkusdroneshop-counter     qdca10pro               homeoffice-ui
 ## 参考
 
 - [docs/factory-demo.md](docs/factory-demo.md) — 工場デモの構成、状況、残件
-- [docs/changes/](docs/changes/2026-12-22_26/README.md) — 変更内容のまとめ (最新は 2026-12-22 〜 26)
+- [docs/changes/](docs/changes/README.md) — 変更の記録と作業ログ
 - [docs/provisioning.md](docs/provisioning.md) — プロビジョニング方法 (環境の構築)
 - [docs/release.md](docs/release.md) — アプリのリリース方法
 - [docs/manual/](docs/manual/README.md) — 操作マニュアル (画面キャプチャー付き)
 - [docs/principles-status.md](docs/principles-status.md) — Data Mesh の原則の現状
 - [docs/components.md](docs/components.md) — 各コンポーネントの詳細説明
-- [docs/worklog-2026-07-28-qdca10-lead-time-and-itemid.md](docs/worklog-2026-07-28-qdca10-lead-time-and-itemid.md) — QDCA10/QDCA10pro Assembly Lead Time データプロダクト安定化の作業ログ

@@ -151,6 +151,9 @@ Console (データプロダクトの一覧・地図・承認) と、OpsManager (
 
 ## 5. 関連する文書
 
+- [作業ログ: 障害対応・運用画面・OpenShift AI の入れ直し](worklog-clusters-weekly.md)
+- [作業ログ: 再構築に向けた棚卸しと通し検証の手順](worklog-rebuild-inventory.md)
+
 - `datamesh-ai-agent-platform` リポジトリの `docs/operations/rhoai-3.5-migration-plan.md`: OpenShift AI の入れ直しの記録と、モデル移行の方針。
 - `docs/adr/` の ADR-0006 (外部 LLM API の例外)、ADR-0007 (外部 LLM に送る前の検査と監査)。
 - `quarkusdroneshop-ansible` の runbook (`droneshop.sh`、RHDH 2.1 の切り替えとロールバック、PGO の再起動)。

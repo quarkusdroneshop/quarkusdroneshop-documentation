@@ -1,6 +1,6 @@
 # 作業ログ: A/B/C/DH クラスターの障害対応・運用画面・OpenShift AI 入れ直し (2026-12-08 〜 2026-12-15)
 
-対象: 4 クラスター (A / B / C / DH) と、関連するアプリ・基盤の、この 1 週間の変更。障害の調査と復旧、運用画面 (OpsManager) と AI チャットの拡張、DH クラスターの OpenShift AI 2.25 → 3.5 の入れ直しを、原因・修正・検証の順にまとめる。変更の網羅的な一覧 (領域別、リポジトリ別、コミット表) は [changes/2026-12-08_15/README.md](changes/2026-12-08_15/README.md) を参照。
+対象: 4 クラスター (A / B / C / DH) と、関連するアプリ・基盤の、この 1 週間の変更。障害の調査と復旧、運用画面 (OpsManager) と AI チャットの拡張、DH クラスターの OpenShift AI 2.25 → 3.5 の入れ直しを、原因・修正・検証の順にまとめる。変更の網羅的な一覧 (領域別、リポジトリ別、コミット表) は [README.md](README.md) を参照。
 
 時刻は、クラスターの表示が UTC、日本時間は UTC+9。秘密情報 (パスワード・トークン) は、この文書に含めない。
 
@@ -134,7 +134,7 @@
 
 ## 関連リンク
 
-- [変更の網羅的な一覧](changes/2026-12-08_15/README.md) — 領域別のまとめと、リポジトリごとの記録 15 本
+- [変更の網羅的な一覧](README.md) — 領域別のまとめと、リポジトリごとの記録 15 本
 - `quarkusdroneshop-ansible` の runbook — `droneshop.sh`、RHDH 2.1 の切り替えとロールバック、PGO の再起動
 - `datamesh-ai-agent-platform` の `docs/operations/rhoai-3.5-migration-plan.md` — OpenShift AI の入れ直しの記録
 - `datamesh-ai-agent-platform` の `docs/adr/` の ADR-0006 (外部 LLM API の例外)、ADR-0007 (外部 LLM に送る前の検査と監査)
