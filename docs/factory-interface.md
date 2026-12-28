@@ -2,7 +2,7 @@
 
 2026-12-28 作成。**【現状】** は各リポジトリの `main` の内容、**【提案】** は未実装の設計です。
 前提は、工場は 1 つ、製造ラインは 2 本 (QDCA10、QDCA10Pro) です。
-関連する設計書: [工場クラスタ F への切り替え](https://github.com/nmushino/quarkus-droneshop-demo-edge/blob/main/doc/factory-f-cutover.md)、[ファサードと変換ルール](https://github.com/nmushino/quarkus-droneshop-demo-edge/blob/main/doc/facade-conversion.md)
+関連する設計書: [工場クラスタ F への切り替え](factory/factory-f-cutover.md)、[ファサードと変換ルール](factory/facade-conversion.md)
 
 ## 今の IF【現状】
 
@@ -47,7 +47,7 @@
 | `dataproduct-process-progress` | ラインを足す | `line` |
 | `request-work-order-cancel` と返事 (新規) | 着手前の取消。変更は、取消と出し直しにする | `workOrderId`、`reason`、`result` |
 
-共通の決めごと: 時刻は UTC の timestamp-millis、時間はミリ秒、コードは生産管理の `partId` を共通とし、設備のコードへの対応は[ファサードのルール](https://github.com/nmushino/quarkus-droneshop-demo-edge/blob/main/doc/facade-conversion.md)に持ちます。
+共通の決めごと: 時刻は UTC の timestamp-millis、時間はミリ秒、コードは生産管理の `partId` を共通とし、設備のコードへの対応は[ファサードのルール](factory/facade-conversion.md)に持ちます。
 
 ## 4. 切り替えの設定
 
@@ -57,7 +57,7 @@
 | `FACTORY_SITE` | 構築 (`droneshop.sh`) | `B` (既定)、`F` | factory を置くクラスタ |
 | `PRODUCTION_FACTORY_VALUES` | production-control | `local` (既定)、`compare`、`factory` | 標準時間と完了予定に、どちらの値を使うか |
 
-`FACTORY_DRIVER_*` と `PRODUCTION_FACTORY_VALUES` は未実装です。`EquipmentDriver` という差し替えの口はありますが、今は模擬ドライバーを直接使っています ([切り替え設計](https://github.com/nmushino/quarkus-droneshop-demo-edge/blob/main/doc/factory-f-cutover.md) 6 章)。
+`FACTORY_DRIVER_*` と `PRODUCTION_FACTORY_VALUES` は未実装です。`EquipmentDriver` という差し替えの口はありますが、今は模擬ドライバーを直接使っています ([切り替え設計](factory/factory-f-cutover.md) 6 章)。
 
 ## 5. 切り替えの順番
 

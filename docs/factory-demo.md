@@ -1,6 +1,6 @@
 # ドローン受注生産デモ (工場デモ) の構成と状況
 
-要件の正は `quarkus-droneshop-demo-edge` リポジトリの `doc/request.md`、設計は `doc/design.md` です。この文書は、その要約と、2026-12-26 に確認した状況です。画面の操作は [操作マニュアル](manual/README.md) を参照してください。
+要件の正は [要件定義書](https://github.com/nmushino/quarkus-droneshop-demo-edge/blob/main/doc/request.md) (非公開のリポジトリ)、設計は [設計書](factory/design.md) です。この文書は、その要約と、2026-12-26 に確認した状況です。画面の操作は [操作マニュアル](manual/README.md) を参照してください。
 
 ## 目的
 
