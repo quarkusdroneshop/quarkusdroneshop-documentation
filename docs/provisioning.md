@@ -17,6 +17,16 @@ droneshop のデモ環境は、[quarkusdroneshop-ansible](https://github.com/qua
 
 ## 流れ
 
+はじめに、作業用のフォルダを作り、`quarkusdroneshop-ansible` を clone します。以降のコマンドは、その中で実行します。
+
+```bash
+mkdir -p quarkusdroneshop && cd quarkusdroneshop
+git clone https://github.com/quarkusdroneshop/quarkusdroneshop-ansible.git
+cd quarkusdroneshop-ansible
+```
+
+次に登録します。デプロイで使うほかのリポジトリは、`init` の最後に、隣のフォルダに無いものを確認してから clone します。あとから実行するときは `./droneshop.sh repos` です。
+
 ```bash
 ./droneshop.sh init
 ```
