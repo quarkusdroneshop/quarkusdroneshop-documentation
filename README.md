@@ -110,6 +110,7 @@ quarkusdroneshop-counter     qdca10 / qdca10pro      homeoffice-ui
 ## 参考
 
 - [docs/factory-demo.md](docs/factory-demo.md) — 工場デモの構成、状況、残件
+- [docs/factory-interface.md](docs/factory-interface.md) — 工場との IF 項目と、模擬・実機の切り替え
 - [docs/changes/](docs/changes/README.md) — 変更の記録と作業ログ
 - [docs/provisioning.md](docs/provisioning.md) — プロビジョニング方法 (環境の構築)
 - [docs/release.md](docs/release.md) — アプリのリリース方法
