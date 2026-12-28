@@ -99,8 +99,8 @@ quarkusdroneshop-counter     qdca10 / qdca10pro      homeoffice-ui
 | [quarkusdroneshop-factory](https://github.com/quarkusdroneshop/quarkusdroneshop-factory) | B (将来は F) | 模擬工場。出庫、搬送、加工、仕分けの4工程を模擬し、進み具合・設備の状態・倉庫の在庫をデータプロダクトとして発行する。実機に差し替えられる |
 | [quarkusdroneshop-inventory](https://github.com/quarkusdroneshop/quarkusdroneshop-inventory) | B | 在庫管理サービス。製造サービスからの欠品(86'd)イベントを受け、補充コマンドを処理する |
 | [quarkusdroneshop-homeoffice](https://github.com/quarkusdroneshop/quarkusdroneshop-homeoffice) | C | 複数店舗の売上・注文データを集計する GraphQL API バックエンド(homeoffice-ui 向け) |
-| [quarkusdroneshop-homeoffice-ui](https://github.com/quarkusdroneshop/quarkusdroneshop-homeoffice-ui) | C | ホームオフィス向けダッシュボード UI。売上チャート・ライブ注文ボード・在庫アラートを表示する(React + TypeScript) |
-| [quarkusdroneshop-homecustomer-ui](https://github.com/quarkusdroneshop/quarkusdroneshop-homecustomer-ui) | C | 顧客プロファイル (Customer 360) の画面。homeoffice の GraphQL から、仮名化 (masked) した顧客の一覧と購入履歴を表示する (React + TypeScript) |
+| [quarkusdroneshop-homeoffice-ui](https://github.com/quarkusdroneshop/quarkusdroneshop-homeoffice-ui) | C | ホームオフィス向けダッシュボード UI。売上チャート・注文ボード・在庫管理・納期遵守・システムの状態を表示する(React + TypeScript) |
+| [quarkusdroneshop-homecustomer-ui](https://github.com/quarkusdroneshop/quarkusdroneshop-homecustomer-ui) | C | 顧客プロファイル (Customer 360) の画面。homeoffice の GraphQL から、顧客の一覧と購入履歴を表示する (最初は仮名化した表示) (React + TypeScript) |
 | [quarkusdroneshop-reward](https://github.com/quarkusdroneshop/quarkusdroneshop-reward) | B | ロイヤルティのリワード (ポイント) を扱う新規マイクロサービス。仕様 (`specs/`) から AI エージェントが実装する評価の対象で、`rewards` トピックを出す |
 
 いずれも Quarkus(homeoffice-ui と homecustomer-ui のみ React)で実装されており、ドメイン間はこれまで Kafka トピックの直接購読で連携していた。この直接連携を [datamesh-dataproducts](https://github.com/nmushino/datamesh-dataproducts) 経由に置き換えていくこと、及び最新のコンポーネント、ライブラリを整理し、最終的には、Enterprise Nervous System を目指す。

@@ -34,7 +34,7 @@ https://github.com/quarkusdroneshop/quarkusdroneshop-production-control
 - **送信:** `response-production-order`、`request-work-order`、部品カタログ・納期見込み・生産計画・生産実績のデータプロダクト
 - **部品:** 注文の部品を引き当て、足りなければ「補充待ち」にする。良品が完了すると、消費の指示を inventory へ送る
 - **特急:** ほかの注文の回答納期を超えない範囲で、前に割り込む
-- **画面:** `/admin` (判断待ち、設備の状態、部品カタログ)、`/admin/matrix` (対応表と在庫)。Keycloak の `operator` ロールが必要
+- **画面:** `/admin` (判断待ち、設備の状態、部品カタログ)、`/admin/matrix` (対応表)、`/admin/stock` (在庫と、補充の依頼の承認)。Keycloak の `operator` ロールが必要
 
 ---
 
@@ -55,7 +55,7 @@ https://github.com/quarkusdroneshop/quarkusdroneshop-factory
 
 https://github.com/quarkusdroneshop/quarkusdroneshop-homecustomer-ui
 
-顧客プロファイル (Customer 360) の画面 (C サイト、React + TypeScript)。homeoffice の GraphQL (`customer360`、`customerPurchases`) から、仮名化した顧客の情報と購入履歴を表示する。画面は1つで、データの更新はしない。
+顧客プロファイル (Customer 360) の画面 (C サイト、React + TypeScript)。homeoffice の GraphQL (`customer360`、`customerPurchases`) から、顧客の情報と購入履歴を表示する。最初は仮名化した表示で、画面の切替で解除できる。画面は1つで、データの更新はしない。
 
 ---
 

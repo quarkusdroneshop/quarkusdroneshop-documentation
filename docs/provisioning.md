@@ -33,7 +33,27 @@ droneshop のデモ環境は、[quarkusdroneshop-ansible](https://github.com/qua
 ./droneshop.sh verify
 ```
 
+`up` は、DH で `openmetadata` (DB の復元を含む) の後に `openmetadata-register` (git のデータプロダクトと用語の登録) を実行します。
+
 `up` だけでは終わりません。Argo CD の Sync と、工場連携の有効化などを手で行います ([構築ガイド](https://github.com/quarkusdroneshop/quarkusdroneshop-ansible/blob/master/docs/build-guide.md) の 3.4)。
+
+## バックアップと復元
+
+クラスターを作り直す前に、次を実行します。保存先は `backup-dh-export/<日時>/` で、Secret を含みます。
+
+```bash
+./script/backup-for-rebuild.sh
+```
+
+構築と復元は、全部の段階が成功した最新の分を使います。
+
+## 構築のあとに手動で行うもの
+
+画面からのデータの初期化を使う場合は、合言葉を入力して次を実行します。
+
+```bash
+./script/data-reset-setup.sh --apply
+```
 
 ## 詳しい文書
 
