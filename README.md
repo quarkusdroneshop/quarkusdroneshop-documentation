@@ -78,10 +78,11 @@ quarkusdroneshop-counter     qdca10 / qdca10pro      homeoffice-ui
 
 | リポジトリ | 役割 |
 |---|---|
-| [quarkusdroneshop-ansible](https://github.com/quarkusdroneshop/quarkusdroneshop-ansible) | OpenShift 環境構築の自動化(Ansible + シェルスクリプト)。3サイト構成、Skupper、Kafka、MCP Gateway(Connectivity Link)、データプロダクト基盤(Flink/Trino)のセットアップを一括管理する |
+| [quarkusdroneshop-ansible](https://github.com/quarkusdroneshop/quarkusdroneshop-ansible) | OpenShift 環境構築の自動化(Ansible + シェルスクリプト)。3サイト構成 (1 クラスタにまとめる構成も選べる)、Skupper、Kafka、MCP Gateway(Connectivity Link)、データプロダクト基盤(Flink/Trino)のセットアップを一括管理する |
 | [datamesh-dataproducts](https://github.com/nmushino/datamesh-dataproducts) | ドメイン間のデータ連携を仲介するデータプロダクト定義。各データプロダクトごとに Avro スキーマ・Flink SQL ジョブ・Iceberg テーブル DDL・Trino 公開ビューを持つ |
 | [datamesh-ai-agent-platform](https://github.com/nmushino/datamesh-ai-agent-platform) | OpenShift AI 上で動作する AI エージェントプラットフォーム。OpenMetadata を中核に、スキーマ登録・メタデータ検索・ビジネスデータ登録・プラットフォーム運用を専門エージェントが自動化する |
 | [datamesh-console](https://github.com/nmushino/datamesh-console) | データメッシュの入口となる Web アプリ (Datamesh Console / OpsManager)。データプロダクトのカタログ・接続台帳・影響分析・用語集との突き合わせと、AI の提案を人が承認する画面 (変更検知)、Kafka Topic のデータプロダクト化の受付、自律改善 KPI を持つ |
+| [datamesh-gangiperformancesuite](https://github.com/nmushino/datamesh-gangiperformancesuite) | 負荷テストツール (Gangi Performance Suite)。画面操作の記録などからシナリオを作り、限界の人数、データの到達時間・欠落・重複、Pod の状態を 1 つのレポートで見る |
 | [developerhub-skeleton](https://github.com/quarkusdroneshop/developerhub-skeleton) | Red Hat Developer Hub のテンプレート (スケルトン)。新しいサービス・データプロダクトの依頼を Console へ出す |
 | [tekton-pipelines](https://github.com/quarkusdroneshop/tekton-pipelines) | CI/CD の共通部品 (Tekton)・ArgoCD の定義・API 変更の検知 (`api-change-detection`) |
 

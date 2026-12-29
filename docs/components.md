@@ -174,6 +174,21 @@ User → MCP Gateway (Connectivity Link) → Input Guardrail → Planner Agent
 
 メタデータ管理はルールベースの自動化(スクリプト等)だけでは、命名揺れや文脈依存の判断(「このカラムはPIIか」「この変更は互換性を壊すか」)に対応しきれない。自然言語で意図を理解し、Tool を組み合わせて判断できる AI エージェントに定型的な判断を委譲しつつ、影響が大きい操作は Human-in-the-Loop で人間の承認を必須にすることで、自動化のスピードと安全性を両立させている。
 
+## datamesh-gangiperformancesuite
+
+https://github.com/nmushino/datamesh-gangiperformancesuite
+
+Quarkus 製の負荷テストツール (Gangi Performance Suite)。仮想ユーザーを段階的に増やし、どこまで耐えられるかをレポートする。データメッシュでは画面の応答の速さだけでは足りないため、注文が増えてもデータが欠けず、重複せず、決めた時間内に下流へ届くかまで確かめる。自分が管理している、または許可を得た環境にだけ使う。
+
+- シナリオ: 画面操作の記録、HAR の取り込み、ステップの編集
+- テスト: 性能・限界・耐久テスト、定期実行、前回との比較
+- 監視: 複数クラスターの Pod、Quarkus の指標、ディスク
+- データメッシュ: データの到達の確認、コンシューマーラグ、Trino でのデータプロダクトの評価
+
+Podman と OpenShift で動く。使い方は、そのリポジトリの README を参照。
+
+---
+
 ## 目標KPI(datamesh-ai-agent-platform 由来)
 
 | 指標 | 現状 | 目標 |
